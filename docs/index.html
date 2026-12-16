@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Detecção de Fraudes Bancárias — Dashboard Interativo</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+</head>
+<body>
+  <header>
+    <div class="container header-row">
+      <div>
+        <h1>Detecção de Fraudes em Transações Bancárias</h1>
+        <p>Explore o impacto do modelo, balanceamento e limiar de decisão (Threshold) em tempo real.</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card guide">
+      <details>
+        <summary>Guia Rápido para Iniciantes: Como interpretar este Dashboard (clique para abrir)</summary>
+        <div class="guide-grid">
+          <div>
+            <strong>1. Por que a Acurácia não aparece aqui?</strong>
+            <p>Apenas 0,17% das transações são fraudes. Um modelo que disser "não é fraude" para tudo acerta 99,83%, mas não pega nenhuma fraude.</p>
+          </div>
+          <div>
+            <strong>2. Recall vs. Precisão</strong>
+            <p><strong>Recall</strong> mede quantas fraudes reais o modelo encontrou. <strong>Precisão</strong> mede quantas das transações bloqueadas eram realmente fraude.</p>
+          </div>
+          <div>
+            <strong>3. O papel do Threshold (Limiar)</strong>
+            <p>Diminuir o limiar (ex.: 0.50 → 0.30) deixa o modelo mais sensível: sobe o <strong>Recall</strong> (pega mais fraudes), mas pode aumentar os <strong>Falsos Positivos</strong>.</p>
+          </div>
+          <div>
+            <strong>4. Matriz de Confusão e SHAP</strong>
+            <p><strong>TP</strong> = fraude pega; <strong>FN</strong> = fraude que passou; <strong>FP</strong> = cliente legítimo bloqueado. O gráfico <strong>SHAP</strong> mostra quais variáveis mais pesaram na decisão.</p>
+          </div>
+          <div>
+            <strong>5. Average Precision (AP) vs. ROC-AUC</strong>
+            <p><strong>ROC-AUC</strong> mede a separação geral entre classes, mas pode parecer alta demais em bases desbalanceadas. <strong>Average Precision (AP)</strong> foca só na classe de fraude (Precisão × Recall), sendo a métrica principal aqui.</p>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <div class="workspace-grid">
+      <aside class="sidebar">
+        <section class="card controls">
+          <div class="control-group">
+            <label for="model-select">Modelo</label>
+            <select id="model-select">
+              <option value="XGBoost" selected>XGBoost</option>
+              <option value="RandomForest">Random Forest</option>
+              <option value="LogisticRegression">Regressão Logística</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label for="sampler-select">Balanceamento</label>
+            <select id="sampler-select">
+              <option value="Original" selected>Original (Sem reamostragem)</option>
+              <option value="SMOTE">SMOTE (Oversampling)</option>
+              <option value="Undersampling">Undersampling</option>
+            </select>
+          </div>
+
+          <div class="control-group slider-group">
+            <label for="threshold-slider">
+              Limiar de Decisão (Threshold): <strong id="threshold-value">0.30</strong>
+            </label>
+            <input id="threshold-slider" type="range" min="0.05" max="0.95" step="0.05" value="0.30" />
+            <small>Menor limiar = maior Recall, mais falsos positivos.</small>
+          </div>
+        </section>
+
+        <section class="kpis">
+          <div class="kpi card">
+            <span class="kpi-label">Recall (Fraude)</span>
+            <span class="kpi-value" id="kpi-recall">-</span>
+          </div>
+          <div class="kpi card">
+            <span class="kpi-label">Precisão (Fraude)</span>
+            <span class="kpi-value" id="kpi-precision">-</span>
+          </div>
+          <div class="kpi card">
+            <span class="kpi-label">F1-Score</span>
+            <span class="kpi-value" id="kpi-f1">-</span>
+          </div>
+          <div class="kpi card">
+            <span class="kpi-label">Average Precision (AP)</span>
+            <span class="kpi-value" id="kpi-prauc">-</span>
+          </div>
+          <div class="kpi card kpi-wide">
+            <span class="kpi-label">ROC-AUC</span>
+            <span class="kpi-value" id="kpi-rocauc">-</span>
+          </div>
+        </section>
+
+        <section class="card insight-box">
+          <strong>Interpretação Dinâmica:</strong>
+          <p id="dynamic-insight">Carregando análise...</p>
+        </section>
+      </aside>
+
+      <div class="main-panels">
+        <div class="grid-2">
+          <div class="card">
+            <h2>Matriz de Confusão</h2>
+            <div class="cm-grid">
+              <div class="cm-cell cm-tn">
+                <span class="cm-title">Verdadeiro Negativo (TN)</span>
+                <strong id="cm-tn">-</strong>
+              </div>
+              <div class="cm-cell cm-fp">
+                <span class="cm-title">Falso Positivo (FP)</span>
+                <strong id="cm-fp">-</strong>
+              </div>
+              <div class="cm-cell cm-fn">
+                <span class="cm-title">Falso Negativo (FN)</span>
+                <strong id="cm-fn">-</strong>
+              </div>
+              <div class="cm-cell cm-tp">
+                <span class="cm-title">Verdadeiro Positivo (TP)</span>
+                <strong id="cm-tp">-</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>Importância das Variáveis (SHAP - Top 15) <small id="shap-model-label"></small></h2>
+            <div id="shap-chart" class="chart"></div>
+          </div>
+
+          <div class="card">
+            <h2>Curva Precision-Recall</h2>
+            <div id="pr-chart" class="chart"></div>
+          </div>
+
+          <div class="card">
+            <h2>Curva ROC</h2>
+            <div id="roc-chart" class="chart"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="card ranking-section">
+      <h2>Ranking Geral dos Modelos (ordenado por CV AP no Treino)</h2>
+      <div class="table-wrap">
+        <table id="ranking-table">
+          <thead>
+            <tr>
+              <th>Modelo</th>
+              <th>Balanceamento</th>
+              <th>CV AP (Treino)</th>
+              <th>Average Precision (AP) no Teste</th>
+              <th>ROC-AUC</th>
+              <th>F1 (@0.50)</th>
+              <th>Recall (@0.30)</th>
+              <th>Precisão (@0.30)</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Projeto DIO - Bradesco | Dados públicos: creditcard.csv (~0,17% fraudes)</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

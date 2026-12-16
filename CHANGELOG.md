@@ -1,0 +1,27 @@
+# Changelog
+
+As alterações relevantes deste projeto são registradas neste arquivo. O formato segue as convenções do [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Enquanto não houver uma versão publicada, as alterações permanecem em **Em desenvolvimento**.
+
+## [Em desenvolvimento] - 2026-12-16
+
+### Adicionado
+- README reorganizado como documentação pública e autossuficiente do projeto.
+- Descrição do problema, metodologia, resultados, decisões técnicas, tecnologias, estrutura, execução, testes e limitações.
+- Orientações para execução local do dashboard e configuração do GitHub Pages.
+
+### Alterado
+- Terminologia das métricas padronizada em torno de Average Precision (AP).
+- Documentação do critério de seleção do modelo, do limiar 0,30 e da interpretação operacional dos falsos positivos e falsos negativos.
+- Documentação das diferenças entre a implementação do projeto e o fluxo apresentado na aula.
+
+### Validado
+- Notebook executado integralmente, sem erros de célula.
+- Testes automatizados: 5/5 aprovados.
+- Verificação sintática de `docs/app.js` aprovada.
+- Dashboard inspecionado visualmente em desktop e em viewport móvel de 390 px.
+
+### Pendências
+- Inicializar ou vincular o repositório Git correto.
+- Revisar o conteúdo público antes do primeiro envio.
+- Publicar o repositório público no GitHub e, se desejado, ativar o GitHub Pages.
+
