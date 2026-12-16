@@ -19,9 +19,8 @@ As alterações relevantes deste projeto são registradas neste arquivo. O forma
 - Testes automatizados: 5/5 aprovados.
 - Verificação sintática de `docs/app.js` aprovada.
 - Dashboard inspecionado visualmente em desktop e em viewport móvel de 390 px.
+- Publicação do GitHub Pages confirmada pelo GitHub: branch `main`, diretório `/docs`, estado `built`.
 
-### Pendências
-- Inicializar ou vincular o repositório Git correto.
-- Revisar o conteúdo público antes do primeiro envio.
-- Publicar o repositório público no GitHub e, se desejado, ativar o GitHub Pages.
-
+### Publicado
+- Repositório público: https://github.com/josearodrigues/dio-bradesco-deteccao-anomalias-bancarias
+- Dashboard: https://josearodrigues.github.io/dio-bradesco-deteccao-anomalias-bancarias/

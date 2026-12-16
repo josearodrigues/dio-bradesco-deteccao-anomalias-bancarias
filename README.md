@@ -42,11 +42,14 @@ O resultado evidencia um compromisso importante: aumentar o Recall pode elevar a
 
 ## Dashboard interativo
 
+Explore os resultados da análise no dashboard publicado no GitHub Pages, sem precisar instalar dependências ou executar o notebook:
+
+**[Acessar o Dashboard de Detecção de Fraudes](https://josearodrigues.github.io/dio-bradesco-deteccao-anomalias-bancarias/)**
+
 O dashboard permite explorar as métricas das combinações avaliadas, alterar o modelo, a estratégia de balanceamento e o limiar de decisão, além de consultar a matriz de confusão e as visualizações de desempenho e explicabilidade.
 
 - **Arquivos:** `docs/index.html`, `docs/style.css`, `docs/app.js` e `docs/data/model_results.json`.
 - **Acesso local:** siga as instruções em [Como executar](#como-executar).
-- **GitHub Pages:** após publicar o repositório, configure a branch principal e a pasta `/docs` como origem do Pages. O endereço público será disponibilizado pelo próprio GitHub nas configurações do repositório.
 
 ## Metodologia e decisões técnicas
 
