@@ -2,7 +2,7 @@
 
 As alterações relevantes deste projeto são registradas neste arquivo. O formato segue as convenções do [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Enquanto não houver uma versão publicada, as alterações permanecem em **Em desenvolvimento**.
 
-## [Em desenvolvimento] - 2026-12-16
+## [Concluído] - 2026-12-16
 
 ### Adicionado
 - README reorganizado como documentação pública e autossuficiente do projeto.
