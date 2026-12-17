@@ -2,9 +2,10 @@
 
 As alterações relevantes deste projeto são registradas neste arquivo. O formato segue as convenções do [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
-## [Concluído] - 2026-12-16
+## [Concluído] - 2026-12-17
 
 ### Adicionado
+- Alternância entre os temas claro e escuro no dashboard, com adaptação das cores dos gráficos e persistência da preferência no navegador.
 - README reorganizado como documentação pública e autossuficiente do projeto.
 - Descrição do problema, metodologia, resultados, decisões técnicas, tecnologias, estrutura, execução, testes e limitações.
 - Orientações para execução local do dashboard e configuração do GitHub Pages.
@@ -18,6 +19,7 @@ As alterações relevantes deste projeto são registradas neste arquivo. O forma
 - Notebook executado integralmente, sem erros de célula.
 - Testes automatizados: 5/5 aprovados.
 - Verificação sintática de `docs/app.js` aprovada.
+- Alternância entre temas, atualização visual dos gráficos e persistência da preferência verificadas em navegador.
 - Dashboard inspecionado visualmente em desktop e em viewport móvel de 390 px.
 - Publicação do GitHub Pages confirmada pelo GitHub: branch `main`, diretório `/docs`, estado `built`.
 

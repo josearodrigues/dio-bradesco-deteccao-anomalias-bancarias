@@ -8,6 +8,22 @@
   --border: #334155;
   --good: #10b981;
   --warn: #f59e0b;
+  --header-bg: linear-gradient(135deg, #1e293b 0%, #3f0d18 100%);
+  --header-text: #f8fafc;
+}
+
+[data-theme="light"] {
+  --bg: #f1f5f9;
+  --card: #ffffff;
+  --text: #0f172a;
+  --muted: #475569;
+  --accent: #cc092f;
+  --accent-light: #dc2626;
+  --border: #cbd5e1;
+  --good: #059669;
+  --warn: #d97706;
+  --header-bg: linear-gradient(135deg, #ffffff 0%, #ffe4e6 100%);
+  --header-text: #0f172a;
 }
 
 * {
@@ -30,10 +46,22 @@ body {
 }
 
 header {
-  background: linear-gradient(135deg, #1e293b 0%, #3f0d18 100%);
+  background: var(--header-bg);
+  color: var(--header-text);
   border-bottom: 2px solid var(--accent);
   padding: 0.9rem 0;
   margin-bottom: 0.9rem;
+}
+
+.theme-btn {
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.4rem 0.75rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+  white-space: nowrap;
 }
 
 .header-row {

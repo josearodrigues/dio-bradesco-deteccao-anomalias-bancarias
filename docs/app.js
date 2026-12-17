@@ -5,12 +5,42 @@ const samplerSelect = document.getElementById("sampler-select");
 const thresholdSlider = document.getElementById("threshold-slider");
 const thresholdValue = document.getElementById("threshold-value");
 
-const plotLayoutBase = {
-  paper_bgcolor: "rgba(0,0,0,0)",
-  plot_bgcolor: "rgba(15,23,42,0.6)",
-  font: { color: "#f8fafc", size: 12 },
-  margin: { t: 20, r: 20, b: 45, l: 55 },
-};
+const themeToggle = document.getElementById("theme-toggle");
+
+function getPlotTheme() {
+  const isLight = document.documentElement.getAttribute("data-theme") === "light";
+  return {
+    paper_bgcolor: "rgba(0,0,0,0)",
+    plot_bgcolor: isLight ? "rgba(241,245,249,0.8)" : "rgba(15,23,42,0.6)",
+    font: { color: isLight ? "#0f172a" : "#f8fafc", size: 12 },
+    gridcolor: isLight ? "#cbd5e1" : "#334155",
+    margin: { t: 20, r: 20, b: 45, l: 55 },
+  };
+}
+
+function applyTheme(theme) {
+  if (theme === "light") {
+    document.documentElement.setAttribute("data-theme", "light");
+    if (themeToggle) themeToggle.textContent = "🌙 Modo Escuro";
+  } else {
+    document.documentElement.removeAttribute("data-theme");
+    if (themeToggle) themeToggle.textContent = "☀️ Modo Claro";
+  }
+  localStorage.setItem("dashboard-theme", theme);
+  if (dashboardData) {
+    renderShap();
+    updateDashboard();
+  }
+}
+
+if (themeToggle) {
+  themeToggle.addEventListener("click", () => {
+    const current = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+    applyTheme(current === "light" ? "dark" : "light");
+  });
+}
+
+applyTheme(localStorage.getItem("dashboard-theme") || "dark");
 
 function formatPct(val) {
   return `${(val * 100).toFixed(2)}%`;
@@ -66,9 +96,9 @@ function updateDashboard() {
       },
     ],
     {
-      ...plotLayoutBase,
-      xaxis: { title: "Recall", range: [0, 1.02], gridcolor: "#334155" },
-      yaxis: { title: "Precisão", range: [0, 1.02], gridcolor: "#334155" },
+      ...getPlotTheme(),
+      xaxis: { title: "Recall", range: [0, 1.02], gridcolor: getPlotTheme().gridcolor },
+      yaxis: { title: "Precisão", range: [0, 1.02], gridcolor: getPlotTheme().gridcolor },
       margin: { t: 20, r: 10, b: 70, l: 55 },
       legend: {
         orientation: "h",
@@ -105,9 +135,9 @@ function updateDashboard() {
       },
     ],
     {
-      ...plotLayoutBase,
-      xaxis: { title: "Tx. Falsos Positivos (FPR)", range: [0, 1.02], gridcolor: "#334155" },
-      yaxis: { title: "Tx. Verd. Positivos (Recall)", range: [0, 1.02], gridcolor: "#334155" },
+      ...getPlotTheme(),
+      xaxis: { title: "Tx. Falsos Positivos (FPR)", range: [0, 1.02], gridcolor: getPlotTheme().gridcolor },
+      yaxis: { title: "Tx. Verd. Positivos (Recall)", range: [0, 1.02], gridcolor: getPlotTheme().gridcolor },
       margin: { t: 20, r: 10, b: 70, l: 55 },
       legend: {
         orientation: "h",
@@ -162,8 +192,8 @@ function renderShap() {
       },
     ],
     {
-      ...plotLayoutBase,
-      xaxis: { title: "Importância Média |SHAP|", gridcolor: "#334155" },
+      ...getPlotTheme(),
+      xaxis: { title: "Importância Média |SHAP|", gridcolor: getPlotTheme().gridcolor },
       yaxis: { automargin: true, dtick: 1, tickfont: { size: 10 } },
     },
     { responsive: true }
