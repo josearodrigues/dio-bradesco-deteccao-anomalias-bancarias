@@ -1,6 +1,6 @@
 # Changelog
 
-As alterações relevantes deste projeto são registradas neste arquivo. O formato segue as convenções do [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Enquanto não houver uma versão publicada, as alterações permanecem em **Em desenvolvimento**.
+As alterações relevantes deste projeto são registradas neste arquivo. O formato segue as convenções do [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
 ## [Concluído] - 2026-12-16
 
