@@ -4,3 +4,7 @@ __pycache__/
 .ipynb_checkpoints/
 .pytest_cache/
 materiais-dio/
+
+# Artefatos auxiliares para geração do diagrama de arquitetura
+src/architecture_diagram.py
+docs/assets/

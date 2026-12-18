@@ -4,6 +4,12 @@ Projeto educacional desenvolvido como desafio da **DIO**, no contexto do bootcam
 
 A solução reúne um notebook reproduzível, código Python modular, testes automatizados, explicabilidade com SHAP e um dashboard interativo preparado para publicação no GitHub Pages.
 
+## Arquitetura da solução
+
+O diagrama abaixo apresenta o fluxo de preparação dos dados, treinamento e seleção dos modelos, avaliação, explicabilidade e disponibilização dos resultados no dashboard.
+
+![Arquitetura da solução de detecção de fraudes](docs/architecture.png)
+
 > Este é um projeto de estudo e demonstração. Os resultados não representam um sistema bancário em produção nem devem ser utilizados isoladamente para autorizar, bloquear ou classificar transações reais.
 
 ## Visão geral
